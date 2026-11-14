@@ -138,8 +138,11 @@
     firewall = {
       enable = true;
       allowedTCPPorts = [
+        1883
+        3000
         3500
         4000
+        5173
         8000
       ];
     };
@@ -306,6 +309,7 @@
       description = "vinicius";
       extraGroups = [
         "networkmanager"
+        "dialout"
         "wheel"
         "docker"
         "kvm"
