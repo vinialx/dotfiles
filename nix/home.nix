@@ -72,8 +72,11 @@ in
     zip
 
     #dev tools.
+    claude-code
+    codex
     gcc
     insomnia
+    kiro-cli
     lazygit
     lunacy
     neovim
@@ -242,6 +245,10 @@ in
   home.file.".tmux.conf".source = lib.mkForce (
     config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/shell/tmux/.tmux.conf"
   );
+
+  ##claude-code
+  home.file."/.claude/CLAUDE_RULES.md".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/devshells/agents/CLAUDE.md";
 
   xdg = {
     configFile = {
