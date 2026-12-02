@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" role="img" aria-label="vinialx dotfiles">
+ <g font-family="monospace">
+ <rect x="24" y="24" width="420" height="38" rx="19" fill="#3a3a46"/>
+ <path d="M43 24H289L306 43 289 62H43Z" fill="#30303a"/>
+ <path d="M43 24H151L169 43 151 62H43A19 19 0 0 1 43 24Z" fill="#c4c0ff"/>
+ <g fill="#231494" transform="translate(39 34)" stroke="#231494" stroke-width="2.7" stroke-linecap="square"><path d="M0 8H17M4 1L13 15M4 15L13 1"/></g>
+ <text x="65" y="48" fill="#231494" font-size="16" font-weight="bold">vinialx</text>
+ <text x="182" y="48" fill="#e5e1eb" font-size="15">~/dotfiles</text>
+ <text x="322" y="48" fill="#e5e1eb" font-size="15">⑂ main</text>
+ <text x="24" y="115" font-size="34" font-weight="bold" fill="#e5e1eb"><tspan fill="#c4c0ff">❯ </tspan>everything is a config file.</text>
+ <text x="24" y="151" font-size="17" fill="#c8c4d5">declarative · reproducible · terminal-centric</text>
+ <path d="M24 177H836" stroke="#30303a"/>
+ <rect x="24" y="194" width="110" height="34" rx="17" fill="#30303a"/><text x="79.0" y="216" text-anchor="middle" font-size="15" fill="#e5e1eb">NixOS</text><rect x="146" y="194" width="120" height="34" rx="17" fill="#30303a"/><text x="206.0" y="216" text-anchor="middle" font-size="15" fill="#e5e1eb">Hyprland</text><rect x="278" y="194" width="120" height="34" rx="17" fill="#30303a"/><text x="338.0" y="216" text-anchor="middle" font-size="15" fill="#e5e1eb">Noctalia</text><rect x="410" y="194" width="90" height="34" rx="17" fill="#30303a"/><text x="455.0" y="216" text-anchor="middle" font-size="15" fill="#e5e1eb">Neovim</text>
+ <rect x="512" y="194" width="120" height="34" rx="17" fill="#30303a"/><text x="572" y="216" text-anchor="middle" font-size="15" fill="#e5e1eb">Ghostty</text></g></svg>
