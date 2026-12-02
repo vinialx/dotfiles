@@ -2,63 +2,60 @@
 
 palette = "vinialx"
 
-add_newline = false
+add_newline = true
+
 scan_timeout = 30
 command_timeout = 500
 
-# Main prompt
 format = """
 [╭─](fg:overlay0)\
 [](fg:noctalia_primary)\
 $username\
 [](fg:noctalia_primary bg:surface0)\
 $directory\
-[](fg:surface0)\
-([ ](fg:surface1)$git_branch$git_status[](fg:surface1))\
-([ ](fg:surface2)$c$cpp$golang$rust$nodejs$bun$java$nim$python$lua$elm$elixir${custom.nestjs}[](fg:surface2))\
-([ ](fg:mantle)$docker_context[](fg:mantle))\
+[](fg:surface0 bg:surface1)\
+$git_branch\
+$git_status\
+[](fg:surface1 bg:surface2)\
+$c\
+$cpp\
+$golang\
+$rust\
+$nodejs\
+$bun\
+$java\
+$nim\
+[](fg:surface2 bg:mantle)\
+$docker_context\
+[](fg:mantle)\
+$cmd_duration\
 $nix_shell\
 $direnv\
+$hostname\
 $line_break\
 [╰─](fg:overlay0)\
-$character\
+$character
 """
 
-# Right prompt
-right_format = """$cmd_duration$jobs$status$hostname"""
-
-# Character
 [character]
 success_symbol = "[❯](green)"
 error_symbol = "[❯](red)"
 vimcmd_symbol = "[❮](lavender)"
 
-# System
 [username]
 show_always = true
 style_user = "bg:noctalia_primary fg:noctalia_on_primary bold"
-style_root = "bg:noctalia_primary fg:noctalia_on_primary bold"
+style_root = "bg:red fg:crust bold"
 format = "[  ]($style)"
 
-# Directory
 [directory]
 style = "bg:surface0 fg:text"
-format = "[ 󰉋 $path ]($style)[$read_only]($read_only_style)"
+format = "[ 󰉋  $path ]($style)"
 truncation_length = 3
-truncation_symbol = "…/"
 truncate_to_repo = false
-read_only = "󰌾 "
+read_only = " 󰌾"
 read_only_style = "bg:surface0 fg:red"
 
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = "󰝚 "
-"Pictures" = " "
-"Projects" = "󰲋 "
-"dotfiles" = " "
-
-# Git
 [git_branch]
 symbol = " "
 style = "bg:surface1 fg:subtext1"
@@ -66,7 +63,7 @@ format = "[ $symbol$branch ]($style)"
 
 [git_status]
 style = "bg:surface1 fg:yellow"
-format = "([$all_status$ahead_behind ]($style))"
+format = "[$all_status$ahead_behind ]($style)"
 conflicted = " "
 ahead = " ${count} "
 behind = " ${count} "
@@ -78,7 +75,6 @@ staged = "+${count} "
 renamed = "»${count} "
 deleted = "󰆴 ${count} "
 
-# Languages
 [nodejs]
 symbol = " "
 style = "bg:surface2 fg:green"
@@ -119,71 +115,36 @@ symbol = "󰆥 "
 style = "bg:surface2 fg:yellow"
 format = "[ $symbol$version ]($style)"
 
-[python]
-symbol = " "
-style = "bg:surface2 fg:yellow"
-format = "[ $symbol$version( $virtualenv) ]($style)"
-
-[lua]
-symbol = " "
-style = "bg:surface2 fg:blue"
-format = "[ $symbol$version ]($style)"
-
-[elm]
-symbol = " "
-style = "bg:surface2 fg:sky"
-format = "[ $symbol$version ]($style)"
-
-[elixir]
-symbol = " "
-style = "bg:surface2 fg:mauve"
-format = "[ $symbol$version ]($style)"
-
-# Frameworks
-[custom.nestjs]
-description = "NestJS framework"
-detect_files = ["nest-cli.json"]
-command = "printf NestJS"
-shell = ["sh"]
-symbol = " "
-style = "bg:surface2 fg:red"
-format = "[ $symbol$output ]($style)"
-
-# Containers
 [docker_context]
 symbol = " "
 style = "bg:mantle fg:subtext1"
 format = "[ $symbol$context ]($style)"
 
-# Nix environment
-[nix_shell]
-symbol = " "
-style = "fg:blue"
-format = ' [$symbol$state( \($name\))]($style)'
-impure_msg = "dev"
-pure_msg = "pure"
-unknown_msg = "shell"
-
-[direnv]
-disabled = false
-symbol = " "
-style = "fg:subtext0"
-format = " [$symbol$loaded/$allowed]($style)"
-loaded_msg = "env"
-unloaded_msg = "unloaded"
-allowed_msg = "ok"
-not_allowed_msg = "blocked"
-denied_msg = "denied"
-
-# Right prompt modules
 [cmd_duration]
 min_time = 2000
 show_milliseconds = false
 style = "fg:subtext0"
 format = " [󱎫 $duration]($style)"
 
-[jobs]
+[nix_shell]
+symbol = " "
+style = "fg:blue"
+format = " [$symbol$state( \\($name\\))]($style)"
+
+[direnv]
 disabled = false
+symbol = " "
+style = "fg:subtext0"
+format = " [$symbol]($style)"
+
+[hostname]
+ssh_only = true
+ssh_symbol = " "
+style = "fg:red"
+format = " [$ssh_symbol$hostname]($style)"
+
+[jobs]
+disabled = true
 symbol = " "
 number_threshold = 1
 symbol_threshold = 1
@@ -191,22 +152,18 @@ style = "fg:subtext0"
 format = " [$symbol$number]($style)"
 
 [status]
-disabled = false
+disabled = true
 symbol = " "
 success_symbol = ""
 style = "fg:red"
 format = " [$symbol$status]($style)"
 
-[hostname]
-ssh_only = true
-ssh_symbol = " "
-style = "fg:peach"
-format = " [$ssh_symbol$hostname]($style)"
-
 [time]
 disabled = true
+time_format = "%H:%M"
+style = "bg:surface0 fg:text"
+format = "[  $time ]($style)"
 
-# Color palette
 [palettes.vinialx]
 
 noctalia_primary = "#c4c0ff"
