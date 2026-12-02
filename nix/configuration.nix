@@ -172,6 +172,8 @@
     gnome.gnome-keyring.enable = true;
     power-profiles-daemon.enable = true;
 
+    teamviewer.enable = true;
+
     xserver = {
       enable = true;
       videoDrivers = [
