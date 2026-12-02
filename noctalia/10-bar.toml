@@ -5,11 +5,11 @@ reserve_space = true
 
 thickness = 40
 margin_edge = 10
-margin_ends = 220
+margin_ends = 50
 padding = 7
 widget_spacing = 8
 
-background_opacity = 0.84
+background_opacity = 0.5
 radius = 20
 shadow = true
 contact_shadow = true
@@ -19,7 +19,7 @@ font_weight = 500
 
 capsule = true
 capsule_fill = "surface_container"
-capsule_opacity = 0.68
+capsule_opacity = 0.5
 capsule_thickness = 0.72
 capsule_padding = 7
 

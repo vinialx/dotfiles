@@ -5,7 +5,7 @@ font_weight = 400
 font_scale = 1.12
 capsule_fill = "primary_container"
 capsule_foreground = "on_primary_container"
-capsule_opacity = 0.94
+capsule_opacity = 0.3
 capsule_padding = 14
 
 [widget.workspaces]
@@ -42,7 +42,7 @@ label_min_width = 38
 highlight_color = "error"
 capsule_fill = "tertiary_container"
 capsule_foreground = "on_tertiary_container"
-capsule_opacity = 0.86
+capsule_opacity = 0.5
 capsule_padding = 10
 
 [widget.media]
@@ -55,14 +55,14 @@ hide_when_no_media = true
 title_scroll = "always"
 capsule_fill = "secondary_container"
 capsule_foreground = "on_secondary_container"
-capsule_opacity = 0.82
+capsule_opacity = 0.5
 capsule_padding = 10
 
 [widget.launcher]
 scale = 1.15
 capsule_fill = "primary"
 capsule_foreground = "on_primary"
-capsule_opacity = 0.90
+capsule_opacity = 0.5
 capsule_padding = 10
 
 [widget.notifications]
@@ -94,7 +94,7 @@ active_color = "primary"
 capsule = true
 capsule_fill = "primary_container"
 capsule_foreground = "on_primary_container"
-capsule_opacity = 0.78
+capsule_opacity = 0.5
 capsule_padding = 8
 
 [widget.media-zone]
@@ -120,7 +120,7 @@ scale = 2.1
 capsule = true
 capsule_fill = "primary_container"
 capsule_foreground = "on_primary_container"
-capsule_opacity = 0.88
+capsule_opacity = 0.5
 capsule_padding = 8
 
 [widget.nix.actions]

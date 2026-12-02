@@ -10,6 +10,7 @@ alias nv='nvim'
 alias inv='nvim $(fzf -m --preview="bat --color=always {}")'
 alias brd='bun run dev'
 alias brb='bun run build'
+alias kiro="kiro-cli"
 
 alias taskmgrbk-ssh='fly ssh console -a wires-task-manager-server'
 alias taskmgrcl-ssh='fly ssh console -a wires-task-manager-client'
@@ -201,3 +202,30 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 if [[ -z "$TMUX" && -n "$PS1" ]]; then
   tmux attach-session -t main || tmux new-session -s main
 fi
+
+#starship transient prompt.
+autoload -Uz add-zle-hook-widget add-zsh-hook
+
+_transient_prompt() {
+    [[ -n "$BUFFER" ]] || return 0
+
+    TRANSIENT_SAVED_PROMPT="$PROMPT"
+    TRANSIENT_SAVED_RPROMPT="$RPROMPT"
+
+    PROMPT='$(starship module character)'
+    RPROMPT=''
+
+    zle reset-prompt
+}
+
+_transient_precmd() {
+    if [[ -v TRANSIENT_SAVED_PROMPT ]]; then
+        PROMPT="$TRANSIENT_SAVED_PROMPT"
+        RPROMPT="$TRANSIENT_SAVED_RPROMPT"
+
+        unset TRANSIENT_SAVED_PROMPT TRANSIENT_SAVED_RPROMPT
+    fi
+}
+
+add-zle-hook-widget zle-line-finish _transient_prompt
+add-zsh-hook precmd _transient_precmd

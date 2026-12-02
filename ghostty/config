@@ -1,16 +1,15 @@
 adjust-cell-height = 5
-adjust-cell-width = 5%
-font-family = IosevkaTerm Nerd Font Mono
+font-family = CommitMono Nerd Font
 
 shell-integration = zsh
 theme = Carbonfox
 
-font-size = 14
+font-size = 12
 
 window-padding-x = 14
 window-padding-y = 12
 
-background-opacity = 1
+background-opacity = 0.8
 
 cursor-style = bar
 cursor-style-blink = false

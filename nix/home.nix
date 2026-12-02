@@ -221,7 +221,7 @@ in
       shellAliases = {
         ls = "eza --icons --group-directories-first";
       };
-      initContent = ''
+      initContent = lib.mkAfter ''
         bindkey '^[[A' history-substring-search-up
         bindkey '^[[B' history-substring-search-down
         bindkey '^[[1;5C' forward-word

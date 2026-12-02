@@ -2,8 +2,6 @@
 
 palette = "vinialx"
 
-add_newline = true
-
 scan_timeout = 30
 command_timeout = 500
 
@@ -166,8 +164,8 @@ format = "[  $time ]($style)"
 
 [palettes.vinialx]
 
-noctalia_primary = "#c6a0f6"
-noctalia_on_primary = "#24273a"
+noctalia_primary = "#c4c0ff"
+noctalia_on_primary = "#231494"
 
 rosewater = "#d8dee9"
 flamingo = "#d08770"
