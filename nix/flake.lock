@@ -151,19 +151,19 @@
         "type": "github"
       }
     },
-    "nixpkgs-anydesk": {
+    "nixpkgs-obsidian": {
       "locked": {
-        "lastModified": 1751274312,
-        "narHash": "sha256-/bVBlRpECLVzjV19t5KMdMFWSwKLtb5RyXdjz3LJT+g=",
-        "owner": "nixos",
+        "lastModified": 1792757038,
+        "narHash": "sha256-c20QgwgDi4G7Q9boA2GOSlJ11rSkUZuy2NXjI3CMAps=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "50ab793786d9de88ee30ec4e4c24fb4236fc2674",
+        "rev": "171a0778e60a9b2b590185ae80358ea8c5ad6d27",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-24.11",
+        "owner": "NixOS",
         "repo": "nixpkgs",
+        "rev": "171a0778e60a9b2b590185ae80358ea8c5ad6d27",
         "type": "github"
       }
     },
@@ -213,7 +213,7 @@
         "home-manager": "home-manager",
         "mac-style-plymouth": "mac-style-plymouth",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-anydesk": "nixpkgs-anydesk",
+        "nixpkgs-obsidian": "nixpkgs-obsidian",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "spotifast": "spotifast",

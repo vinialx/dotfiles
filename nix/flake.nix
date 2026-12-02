@@ -3,7 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-anydesk.url = "github:nixos/nixpkgs/nixos-24.11";
+
+    # Obsidian 1.14.5
+    nixpkgs-obsidian.url = "github:NixOS/nixpkgs/171a0778e60a9b2b590185ae80358ea8c5ad6d27";
 
     dam-fc = {
       url = "github:PXDiv/Div-Acer-Manager-Fan-Controls";
@@ -39,14 +41,13 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      nixpkgs-anydesk,
+      nixpkgs-obsidian,
       mac-style-plymouth,
       home-manager,
       ...
@@ -58,34 +59,10 @@
         inherit system;
       };
 
-      anydeskPkgs = import nixpkgs-anydesk {
+      obsidianPkgs = import nixpkgs-obsidian {
         inherit system;
         config.allowUnfree = true;
       };
-
-      anydeskCompat =
-        (anydeskPkgs.callPackage "${nixpkgs.outPath}/pkgs/by-name/an/anydesk/package.nix" {
-          net-tools = anydeskPkgs.nettools;
-          libice = anydeskPkgs.xorg.libICE;
-          libsm = anydeskPkgs.xorg.libSM;
-          libx11 = anydeskPkgs.xorg.libX11;
-          libxdamage = anydeskPkgs.xorg.libXdamage;
-          libxext = anydeskPkgs.xorg.libXext;
-          libxfixes = anydeskPkgs.xorg.libXfixes;
-          libxi = anydeskPkgs.xorg.libXi;
-          libxmu = anydeskPkgs.xorg.libXmu;
-          libxrandr = anydeskPkgs.xorg.libXrandr;
-          libxrender = anydeskPkgs.xorg.libXrender;
-          libxt = anydeskPkgs.xorg.libXt;
-          libxtst = anydeskPkgs.xorg.libXtst;
-        })
-          .overrideAttrs (_: {
-            version = "8.0.4";
-            src = anydeskPkgs.fetchurl {
-              url = "https://download.anydesk.com/linux/anydesk-8.0.4-amd64.tar.gz";
-              hash = "sha256-fg3sLcushu5zDvsBakHLP/FRqhvauICx86rlpK4YkW8=";
-            };
-          });
 
     in
     {
@@ -94,6 +71,10 @@
       devShells.${system} = {
         typescript = import ./devshells/typescript.nix {
           inherit pkgs;
+        };
+
+        nestjs = import ./devshells/nestjs.nix {
+          inherit pkgs self;
         };
 
         go = import ./devshells/golang.nix {
@@ -125,7 +106,11 @@
             {
               nixpkgs.overlays = [
                 mac-style-plymouth.overlays.default
-                (final: prev: { anydesk = anydeskCompat; })
+
+                # Obsidian version pin
+                (final: prev: {
+                  obsidian = obsidianPkgs.obsidian;
+                })
               ];
             }
 
