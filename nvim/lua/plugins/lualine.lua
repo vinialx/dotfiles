@@ -1,159 +1,146 @@
 return {
   "nvim-lualine/lualine.nvim",
-
-  dependencies = {
-    "nvim-tree/nvim-web-devicons",
-  },
-
   event = "VeryLazy",
 
-  config = function()
-    require("lualine").setup({
-      options = {
-        theme = "base16",
-        globalstatus = true,
+  opts = function(_, opts)
+    local function lsp()
+      local names = {}
 
-        section_separators = {
-          left = "",
-          right = "",
+      for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+        if client.name ~= "null-ls" then
+          names[#names + 1] = client.name
+        end
+      end
+
+      return #names > 0
+        and " " .. table.concat(names, ", ")
+        or ""
+    end
+
+    local modes = {
+      NORMAL = " NORMAL",
+      INSERT = " INSERT",
+      VISUAL = "󰈈 VISUAL",
+      COMMAND = " COMMAND",
+      REPLACE = "󰛔 REPLACE",
+    }
+
+    opts.options = {
+      theme = "base16",
+      globalstatus = true,
+
+      section_separators = {
+        left = "",
+        right = "",
+      },
+
+      component_separators = {
+        left = "",
+        right = "",
+      },
+
+      disabled_filetypes = {
+        statusline = {
+          "dashboard",
+          "snacks_dashboard",
+          "alpha",
+          "starter",
         },
+      },
+    }
 
-        component_separators = {
-          left = "",
-          right = "",
-        },
-
-        disabled_filetypes = {
-          statusline = {
-            "dashboard",
-            "alpha",
-            "starter",
+    opts.sections = {
+      lualine_a = {
+        {
+          "mode",
+          fmt = function(mode)
+            return modes[mode] or mode
+          end,
+          separator = {
+            left = "",
+            right = "",
           },
         },
       },
 
-      sections = {
-        lualine_a = {
-          {
-            "mode",
-            separator = {
-              left = "",
-              right = "",
-            },
-          },
+      lualine_b = {
+        {
+          "branch",
+          icon = "",
         },
-
-        lualine_b = {
-          {
-            "branch",
-            icon = "",
-          },
-
-          {
-            "diff",
-            symbols = {
-              added = " ",
-              modified = " ",
-              removed = " ",
-            },
-          },
-        },
-
-        lualine_c = {
-          {
-            "filename",
-            path = 1,
-
-            symbols = {
-              modified = " ●",
-              readonly = " ",
-              unnamed = " [No Name]",
-              newfile = " ",
-            },
-          },
-        },
-
-        lualine_x = {
-          {
-            "diagnostics",
-
-            sources = {
-              "nvim_diagnostic",
-            },
-
-            symbols = {
-              error = " ",
-              warn = " ",
-              info = " ",
-              hint = "󰌵 ",
-            },
-          },
-
-          {
-            function()
-              local clients = vim.lsp.get_clients({
-                bufnr = 0,
-              })
-
-              if #clients == 0 then
-                return ""
-              end
-
-              local names = {}
-
-              for _, client in ipairs(clients) do
-                table.insert(names, client.name)
-              end
-
-              return " " .. table.concat(names, ", ")
-            end,
-          },
-
-          {
-            "filetype",
-          },
-        },
-
-        lualine_y = {
-          {
-            "progress",
-          },
-        },
-
-        lualine_z = {
-          {
-            "location",
-            separator = {
-              left = "",
-              right = "",
-            },
+        {
+          "diff",
+          symbols = {
+            added = " ",
+            modified = " ",
+            removed = " ",
           },
         },
       },
 
-      inactive_sections = {
-        lualine_a = {},
-        lualine_b = {},
-
-        lualine_c = {
-          {
-            "filename",
-            path = 1,
+      lualine_c = {
+        {
+          "filename",
+          path = 1,
+          symbols = {
+            modified = " ●",
+            readonly = " ",
+            unnamed = "[Untitled]",
           },
         },
+      },
 
-        lualine_x = {
+      lualine_x = {
+        {
+          "diagnostics",
+          symbols = {
+            error = " ",
+            warn = " ",
+            info = " ",
+            hint = "󰌵 ",
+          },
+        },
+        {
+          lsp,
+          cond = function()
+            return vim.o.columns > 100
+          end,
+        },
+        {
+          "filetype",
+          icon_only = true,
+        },
+        {
+          "encoding",
+          cond = function()
+            return vim.bo.fileencoding ~= "utf-8"
+          end,
+        },
+      },
+
+      lualine_y = {
+        "progress",
+      },
+
+      lualine_z = {
+        {
           "location",
+          separator = {
+            left = "",
+            right = "",
+          },
         },
-
-        lualine_y = {},
-        lualine_z = {},
       },
+    }
 
-      tabline = {},
-      winbar = {},
-      inactive_winbar = {},
-      extensions = {},
-    })
+    opts.extensions = {
+      "lazy",
+      "mason",
+      "quickfix",
+      "trouble",
+      "neo-tree",
+    }
+
+    return opts
   end,
 }

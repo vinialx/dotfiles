@@ -1,4 +1,4 @@
-adjust-cell-height = 5
+adjust-cell-height = 9
 font-family = CommitMono Nerd Font
 
 shell-integration = zsh
@@ -7,7 +7,7 @@ theme = Carbonfox
 font-size = 12
 
 window-padding-x = 14
-window-padding-y = 12
+window-padding-y = 14
 
 background-opacity = 0.8
 
