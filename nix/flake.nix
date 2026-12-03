@@ -77,6 +77,10 @@
           inherit pkgs self;
         };
 
+        java = import ./devshells/java.nix {
+          inherit pkgs;
+        };
+
         go = import ./devshells/golang.nix {
           inherit pkgs;
         };
