@@ -102,6 +102,7 @@ in
 
     #communication & productivity.
     anydesk
+    rustdesk
     gnome-calculator
     libnotify
     libreoffice-stable
