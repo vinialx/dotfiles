@@ -68,6 +68,9 @@ hl.bind(
   }
 )
 
+--gestures.
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
 --launcher.
 hl.bind(
   mod .. " + RETURN",
