@@ -12,8 +12,8 @@
 ### `01 / preview`
 
 <div align="center">
-  <img src="assets/screenshots/desktop.png" alt="Hyprland desktop with Noctalia" width="100%" />
-  <p><code>desktop / hyprland + noctalia</code></p>
+  <img src="assets/screenshots/desktop.png" alt="Hyprland desktop with Dux" width="100%" />
+  <p><code>desktop / hyprland + dux</code></p>
   <img src="assets/screenshots/neovim.png" alt="Neovim development environment" width="100%" />
   <p><code>editor / neovim + lazyvim</code></p>
 </div>
@@ -25,13 +25,13 @@
 | system | [NixOS · unstable](nix/flake.nix) |
 | user environment | [Home Manager](nix/home.nix) |
 | compositor | [Hyprland](hyprland/) |
-| desktop shell | [Noctalia](noctalia/) |
+| desktop shell | [Dux](dux/) |
 | terminal | [Ghostty](ghostty/) |
 | shell | [Zsh](shell/zsh/) |
 | multiplexer | [tmux](shell/tmux/) |
 | prompt | [Starship](shell/starship/) |
 | editor | [Neovim / LazyVim](nvim/) |
-| file manager | [Superfile](superfile/) |
+| file manager | [Dux Files](nix/home.nix) · [Superfile](superfile/) |
 | text expansion | [Espanso](espanso/) |
 | screenshot editor | [Swappy](swappy/) |
 | formatting | [Prettier](prettier/) |
@@ -41,6 +41,7 @@
 ```text
 dotfiles/
 ├── assets/       # screenshots, wallpapers and profile pictures
+├── dux/          # desktop shell settings and session
 ├── espanso/      # text expansion
 ├── ghostty/      # terminal
 ├── hyprland/     # wayland compositor
@@ -49,7 +50,7 @@ dotfiles/
 │   ├── devshells/
 │   ├── flake.nix
 │   └── home.nix
-├── noctalia/     # desktop shell and theme templates
+├── matugen/      # theme templates rendered from the wallpaper
 ├── nvim/         # modular lazyvim configuration
 ├── prettier/     # formatting
 ├── shell/        # terminal workflow
@@ -65,15 +66,16 @@ dotfiles/
 A shared visual identity across the desktop and terminal, built around wallpaper-driven colors, transparent backgrounds and rounded Powerline segments.
 
 ```text
-wallpaper → noctalia / matugen → application palettes
+wallpaper → dux / matugen → application palettes
                                  ├── ghostty
                                  ├── starship
                                  ├── tmux
                                  ├── neovim
-                                 └── superfile
+                                 ├── superfile
+                                 └── obsidian · opencode · obs · fastfetch
 ```
 
-Theme configuration lives in [`noctalia/`](noctalia/), including [theme templates](noctalia/templates/) and the [Starship template](shell/starship/starship.template.toml).
+Shell settings live in [`dux/`](dux/) and are symlinked into `~/.config/dms`, so they can be edited without a rebuild. App palettes are rendered by [matugen templates](matugen/templates/) and the [Starship template](matugen/templates/starship.toml).
 
 The terminal workflow combines Zsh, Starship's transient prompt, tmux and LazyVim. Neovim uses modular language configurations and project-provided tooling.
 

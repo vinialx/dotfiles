@@ -10,7 +10,9 @@ let
 in
 {
   imports = [
-    inputs.noctalia.homeModules.default
+    inputs.dms.homeModules.dank-material-shell
+    inputs.dsearch.homeModules.dsearch
+    inputs.dfiles.homeModules.dux-files
   ];
 
   home = {
@@ -155,9 +157,28 @@ in
   ];
 
   programs = {
-    noctalia = {
+    # shell. settings live in dotfiles/dux (symlinked below), so the nix
+    # `settings` and `session` options stay unset on purpose.
+    dank-material-shell = {
       enable = true;
-      systemd.enable = true;
+
+      systemd = {
+        enable = true;
+        restartIfChanged = true;
+      };
+
+      enableSystemMonitoring = true;
+      enableVPN = true;
+      enableDynamicTheming = true;
+      enableAudioWavelength = false;
+      enableCalendarEvents = true;
+    };
+
+    dsearch.enable = true;
+
+    dux-files = {
+      enable = true;
+      systemd.enable = false;
     };
 
     superfile = {
@@ -252,6 +273,11 @@ in
     config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/devshells/agents/CLAUDE.md";
 
   xdg = {
+    stateFile = {
+      ##dux shell (session.json: wallpaper, theme mode).
+      "dms".source = config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/dux/state";
+    };
+
     configFile = {
       ##hyprland.
       "hypr/hyprland.lua".source =
@@ -270,10 +296,11 @@ in
       "ghostty/config".source =
         config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/ghostty/config";
 
-      ##noctalia.
-      "noctalia".source = lib.mkForce (
-        config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/noctalia"
-      );
+      ##dux shell (settings.json, clsettings.json, plugins, themes).
+      "dms".source = config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/dux/config";
+
+      ##matugen (user templates merged into the dux dynamic theme).
+      "matugen".source = config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/matugen";
 
       ##starship.
       "starship.toml".source = lib.mkForce (

@@ -1,0 +1,10 @@
+# dux writes caches and runtime state next to its settings. keep only the
+# files that define the setup.
+config/*
+!config/settings.json
+!config/clsettings.json
+!config/plugin_settings.json
+!config/plugins.lock.json
+
+state/*
+!state/.gitkeep

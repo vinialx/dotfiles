@@ -9,7 +9,7 @@
     ./hardware-configuration.nix
     ./modules/dam-fc.nix
 
-    inputs.noctalia-greeter.nixosModules.default
+    inputs.dux-greeter.nixosModules.default
     ./modules/greetd.nix
   ];
 
@@ -23,6 +23,10 @@
     graphics = {
       enable = true;
       enable32Bit = true;
+
+      extraPackages = with pkgs; [
+        intel-media-driver
+      ];
     };
 
     i2c.enable = true;
@@ -272,10 +276,17 @@
   virtualisation.libvirtd.enable = true;
 
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+
+    # prebuilt dux packages (dux-qt-base, dfiles, dms-greeter), from the
+    # nixConfig of the dux flakes. without it they build from source.
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+  };
   nix.gc = {
     automatic = true;
     dates = "daily";

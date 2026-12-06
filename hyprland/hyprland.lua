@@ -32,7 +32,7 @@ hl.bind(mod .. " + T", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprctl dispatch forcekillactive"))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("ghostty -e superfile"))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd("nautilus"))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd("dfiles show"))
 
 --floating.
 hl.bind(mod .. " + C", function()
@@ -74,7 +74,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 --launcher.
 hl.bind(
   mod .. " + RETURN",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle launcher")
+  hl.dsp.exec_cmd("dms ipc call launcher toggle")
 )
 
 --fullscreen.
@@ -199,25 +199,76 @@ hl.bind(
 --power menu.
 hl.bind(
   mod .. " + X",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle session")
+  hl.dsp.exec_cmd("dms ipc call powermenu toggle")
 )
 
 --clipboard.
 hl.bind(
   mod .. " + V",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard")
+  hl.dsp.exec_cmd("dms ipc call clipboard toggle")
 )
 
 --notifications.
 hl.bind(
   mod .. " + N",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle notifications")
+  hl.dsp.exec_cmd("dms ipc call notifications toggle")
 )
 
 --control center.
 hl.bind(
   mod .. " + SHIFT + N",
-  hl.dsp.exec_cmd("noctalia msg panel-toggle control-center")
+  hl.dsp.exec_cmd("dms ipc call control-center toggle")
+)
+
+--settings.
+hl.bind(
+  mod .. " + SHIFT + D",
+  hl.dsp.exec_cmd("dms ipc call settings toggle")
+)
+
+--file search.
+hl.bind(
+  mod .. " + SHIFT + RETURN",
+  hl.dsp.exec_cmd("dms ipc call launcher toggleWith files")
+)
+
+--task manager.
+hl.bind(
+  "CTRL + SHIFT + ESCAPE",
+  hl.dsp.exec_cmd("dms ipc call processlist toggle")
+)
+
+--lock screen.
+hl.bind(
+  mod .. " + SHIFT + X",
+  hl.dsp.exec_cmd("dms ipc call lock lock")
+)
+
+--nix helpers (previously the bar's nix button).
+hl.bind(
+  mod .. " + ALT + C",
+  hl.dsp.exec_cmd("ghostty -e zsh -ic nxcfg")
+)
+
+hl.bind(
+  mod .. " + ALT + G",
+  hl.dsp.exec_cmd("ghostty -e zsh -ic nxclrd")
+)
+
+hl.bind(
+  mod .. " + ALT + U",
+  hl.dsp.exec_cmd("ghostty -e zsh -ic nxupd")
+)
+
+--wallpaper cycling.
+hl.bind(
+  mod .. " + ALT + RIGHT",
+  hl.dsp.exec_cmd("dms ipc call wallpaper next")
+)
+
+hl.bind(
+  mod .. " + ALT + LEFT",
+  hl.dsp.exec_cmd("dms ipc call wallpaper prev")
 )
 
 --window resizing.
@@ -272,13 +323,13 @@ hl.bind(
 --window switcher.
 hl.bind(
   "ALT + Tab",
-  hl.dsp.exec_cmd("noctalia msg window-switcher")
+  hl.dsp.exec_cmd("dms ipc call hypr toggleOverview")
 )
 
 --brightness & volume.
 hl.bind(
   "XF86AudioRaiseVolume",
-  hl.dsp.exec_cmd("noctalia msg volume-up"),
+  hl.dsp.exec_cmd("dms ipc call audio increment 5"),
   {
     repeating = true,
     locked = true,
@@ -287,7 +338,7 @@ hl.bind(
 
 hl.bind(
   "XF86AudioLowerVolume",
-  hl.dsp.exec_cmd("noctalia msg volume-down"),
+  hl.dsp.exec_cmd("dms ipc call audio decrement 5"),
   {
     repeating = true,
     locked = true,
@@ -296,7 +347,7 @@ hl.bind(
 
 hl.bind(
   "XF86AudioMute",
-  hl.dsp.exec_cmd("noctalia msg volume-mute"),
+  hl.dsp.exec_cmd("dms ipc call audio mute"),
   {
     repeating = false,
     locked = true,
@@ -305,7 +356,7 @@ hl.bind(
 
 hl.bind(
   "XF86MonBrightnessUp",
-  hl.dsp.exec_cmd("noctalia msg brightness-up"),
+  hl.dsp.exec_cmd("dms ipc call brightness increment 5 \"\""),
   {
     repeating = true,
     locked = true,
@@ -314,7 +365,7 @@ hl.bind(
 
 hl.bind(
   "XF86MonBrightnessDown",
-  hl.dsp.exec_cmd("noctalia msg brightness-down"),
+  hl.dsp.exec_cmd("dms ipc call brightness decrement 5 \"\""),
   {
     repeating = true,
     locked = true,
@@ -363,83 +414,64 @@ hl.curve("smoothIn", {
 hl.animation({
   leaf = "windows",
   enabled = true,
-  speed = 4,
+  speed = 2.2,
   bezier = "easeOutExpo",
-  style = "popin 85%",
+  style = "popin 94%",
 })
 
 hl.animation({
   leaf = "windowsOut",
   enabled = true,
-  speed = 4,
+  speed = 2,
   bezier = "easeInOutCubic",
-  style = "popin 85%",
+  style = "popin 94%",
 })
 
 hl.animation({
   leaf = "windowsMove",
   enabled = true,
-  speed = 4,
+  speed = 2.2,
   bezier = "easeOutExpo",
 })
 
 hl.animation({
   leaf = "border",
   enabled = true,
-  speed = 8,
+  speed = 4,
   bezier = "default",
-})
-
-hl.animation({
-  leaf = "borderangle",
-  enabled = true,
-  speed = 30,
-  bezier = "default",
-  style = "loop",
 })
 
 hl.animation({
   leaf = "fade",
   enabled = true,
-  speed = 4,
+  speed = 2,
   bezier = "smoothIn",
 })
 
 hl.animation({
   leaf = "workspaces",
   enabled = true,
-  speed = 5,
-  bezier = "overshot",
+  speed = 2.5,
+  bezier = "easeOutExpo",
   style = "slide",
 })
 
 hl.animation({
   leaf = "specialWorkspace",
   enabled = true,
-  speed = 4,
-  bezier = "overshot",
+  speed = 2.5,
+  bezier = "easeOutExpo",
   style = "slidevert",
 })
 
 --general.
+-- border colors, gaps and rounding come from the dux shell (hypr/dms/*.lua,
+-- required below), so windows follow the wallpaper theme and the shell frame.
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = 10,
+    gaps_in = 6,
+    gaps_out = 6,
     border_size = 2,
-
-    col = {
-      active_border = {
-        colors = {
-          "rgba(ffffffee)",
-          "rgba(888888aa)",
-        },
-        angle = 45,
-      },
-
-      inactive_border = "rgba(1a1a1aaa)",
-    },
-
     layout = "dwindle",
     resize_on_border = true,
   },
@@ -448,26 +480,31 @@ hl.config({
 --decoration.
 hl.config({
   decoration = {
-    rounding = 10,
+    rounding = 14,
     active_opacity = 1.0,
-    inactive_opacity = 0.75,
+    inactive_opacity = 0.92,
 
     shadow = {
       enabled = true,
-      range = 18,
+      range = 12,
       render_power = 3,
-      color = "rgba(00000088)",
+      color = "rgba(00000066)",
     },
 
     blur = {
       enabled = true,
-      size = 6,
-      passes = 3,
+      size = 5,
+      passes = 2,
       new_optimizations = true,
-      vibrancy = 0.25,
+      vibrancy = 0.1,
     },
   },
 })
+
+--dux generated config (colors, gaps, layer and window rules).
+pcall(require, "dms.colors")
+pcall(require, "dms.layout")
+pcall(require, "dms.windowrules")
 
 --dwindle layout.
 hl.config({
