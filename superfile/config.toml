@@ -1,6 +1,6 @@
 # general
 
-theme = "noctalia"
+theme = "matugen"
 
 editor = "nvim"
 dir_editor = "nvim"

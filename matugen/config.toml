@@ -1,0 +1,50 @@
+# user templates for the dux shell dynamic theme.
+#
+# dux merges the [templates.*] sections below into its own matugen run every
+# time the wallpaper or theme mode changes ("run user templates" in
+# Settings > Theme & Colors). edit a template in ./templates and change the
+# wallpaper (or `dms ipc call theme toggle`) to regenerate the outputs.
+
+[config]
+
+# tmux accent colors, read by shell/tmux/.tmux.conf.
+[templates.tmux]
+input_path = '/home/vinicius/dotfiles/matugen/templates/tmux-colors.conf'
+output_path = '/home/vinicius/.config/tmux/theme-colors.conf'
+post_hook = "tmux source-file /home/vinicius/.config/tmux/theme-colors.conf 2>/dev/null; tmux refresh-client -S 2>/dev/null; true"
+
+# starship palette (shell/starship/starship.toml is the rendered file).
+[templates.starship]
+input_path = '/home/vinicius/dotfiles/matugen/templates/starship.toml'
+output_path = '/home/vinicius/dotfiles/shell/starship/starship.toml'
+
+# superfile theme.
+[templates.superfile]
+input_path = '/home/vinicius/dotfiles/matugen/templates/superfile.toml'
+output_path = '/home/vinicius/.config/superfile/theme/matugen.toml'
+
+# neovim base16 palette, reloaded on SIGUSR1 (see nvim/lua/matugen.lua).
+[templates.nvim]
+input_path = '/home/vinicius/dotfiles/matugen/templates/nvim-base16.lua'
+output_path = '/home/vinicius/dotfiles/nvim/lua/matugen.lua'
+post_hook = "pkill -USR1 -x nvim; pkill -USR1 -x .nvim-wrapped; true"
+
+# obsidian css snippet (enabled as "matugen" in ~/Vault).
+[templates.obsidian]
+input_path = '/home/vinicius/dotfiles/matugen/templates/obsidian.css'
+output_path = '/home/vinicius/Vault/.obsidian/snippets/matugen.css'
+
+# opencode tui theme.
+[templates.opencode]
+input_path = '/home/vinicius/dotfiles/matugen/templates/opencode.json'
+output_path = '/home/vinicius/.config/opencode/themes/matugen.json'
+
+# obs studio theme.
+[templates.obs]
+input_path = '/home/vinicius/dotfiles/matugen/templates/obs.obt'
+output_path = '/home/vinicius/.config/obs-studio/themes/matugen.obt'
+
+# fastfetch colors.
+[templates.fastfetch]
+input_path = '/home/vinicius/dotfiles/matugen/templates/fastfetch.jsonc'
+output_path = '/home/vinicius/.config/fastfetch/themes/matugen.jsonc'

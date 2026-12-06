@@ -5,42 +5,14 @@ let
   avatar = ../../assets/pfps/pfp.jpg;
 in
 {
-  services.displayManager.noctalia-greeter = {
+  programs.dms-greeter = {
     enable = true;
 
-    passwordless-sync-users = [
-      username
-    ];
+    compositor.name = "hyprland";
 
-    settings = {
-      user = {
-        default = username;
-      };
-
-      session = {
-        default = "Hyprland (uwsm-managed)";
-      };
-
-      appearance = {
-        scheme = "Synced";
-        password_style = "default";
-        hide_logo = true;
-        scheme_selector_position = "hidden";
-        power_buttons_position = "bottom-right";
-      };
-
-      keyboard = {
-        layout = "br";
-      };
-
-      cursor = {
-        size = 24;
-      };
-
-      idle = {
-        timeout = 300;
-      };
-    };
+    # copies the shell settings, session and wallpaper from this home into
+    # the greeter before greetd starts, so the login screen follows the shell.
+    configHome = "/home/vinicius";
   };
 
   systemd.tmpfiles.rules = [

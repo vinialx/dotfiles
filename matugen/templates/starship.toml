@@ -9,9 +9,9 @@ command_timeout = 500
 
 format = """
 [╭─](fg:overlay0)\
-[](fg:noctalia_primary)\
+[](fg:theme_primary)\
 $username\
-[](fg:noctalia_primary bg:surface0)\
+[](fg:theme_primary bg:surface0)\
 $directory\
 [](fg:surface0 bg:surface1)\
 $git_branch\
@@ -44,7 +44,7 @@ vimcmd_symbol = "[❮](lavender)"
 
 [username]
 show_always = true
-style_user = "bg:noctalia_primary fg:noctalia_on_primary bold"
+style_user = "bg:theme_primary fg:theme_on_primary bold"
 style_root = "bg:red fg:crust bold"
 format = "[  ]($style)"
 
@@ -129,7 +129,7 @@ format = " [󱎫 $duration]($style)"
 [nix_shell]
 symbol = " "
 style = "fg:blue"
-format = " [$symbol$state( \\($name\\))]($style)"
+format = " [$symbol$state( \\\\($name\\\\))]($style)"
 
 [direnv]
 disabled = false
@@ -166,8 +166,8 @@ format = "[  $time ]($style)"
 
 [palettes.vinialx]
 
-noctalia_primary = "{{ colors.primary.default.hex }}"
-noctalia_on_primary = "{{ colors.on_primary.default.hex }}"
+theme_primary = "{{ colors.primary.default.hex }}"
+theme_on_primary = "{{ colors.on_primary.default.hex }}"
 
 rosewater = "#d8dee9"
 flamingo = "#d08770"
