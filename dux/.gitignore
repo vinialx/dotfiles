@@ -7,4 +7,4 @@ config/*
 !config/plugins.lock.json
 
 state/*
-!state/session.json
+!state/.gitkeep
