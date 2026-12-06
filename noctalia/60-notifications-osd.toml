@@ -1,3 +1,25 @@
+[notification]
+enable_daemon = true
+
+position = "top_right"
+layer = "top"
+
+scale = 1.0
+width = 380
+
+background_opacity = 0.5
+border = false
+
+offset_x = 50
+offset_y = 10
+
+show_app_name = true
+show_actions = true
+colorize_icons = true
+
+group_by_app = true
+keep_dismissed_in_history = true
+
 [osd]
 position = "top_center"
 orientation = "horizontal"
