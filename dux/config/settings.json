@@ -1,6 +1,6 @@
 {
   "currentThemeName": "dynamic",
-  "matugenScheme": "scheme-neutral",
+  "matugenScheme": "scheme-vibrant",
   "runUserMatugenTemplates": true,
   "matugenTemplateNeovim": false,
   "interfaceStyle": "classic",
@@ -180,6 +180,11 @@
       "attachToScreenEdge": true,
       "gothCornersEnabled": false,
       "borderEnabled": false
+    }
+  },
+  "launcherPluginVisibility": {
+    "dms_qr_generator": {
+      "allowWithoutTrigger": false
     }
   }
 }

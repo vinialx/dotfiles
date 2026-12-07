@@ -166,8 +166,8 @@ format = "[  $time ]($style)"
 
 [palettes.vinialx]
 
-theme_primary = "#c8c4d6"
-theme_on_primary = "#302f3d"
+theme_primary = "#c5c0ff"
+theme_on_primary = "#2400a2"
 
 rosewater = "#d8dee9"
 flamingo = "#d08770"

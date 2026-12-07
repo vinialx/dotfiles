@@ -33,7 +33,7 @@
 | editor | [Neovim / LazyVim](nvim/) |
 | file manager | [Dux Files](nix/home.nix) · [Superfile](superfile/) |
 | text expansion | [Espanso](espanso/) |
-| screenshot editor | [Swappy](swappy/) |
+| screenshots · recording | Quick Capture (dux plugin) |
 | formatting | [Prettier](prettier/) |
 
 ### `03 / structure`
@@ -57,8 +57,7 @@ dotfiles/
 │   ├── starship/
 │   ├── tmux/
 │   └── zsh/
-├── superfile/    # terminal file manager
-└── swappy/       # screenshot editor
+└── superfile/    # terminal file manager
 ```
 
 ### `04 / theming`

@@ -120,15 +120,21 @@ in
 
     #media & graphics.
     ffmpeg
-    grim
     image-roll
     imagemagick
     mpv
     mpvpaper
     obs-studio
     shotcut
-    slurp
-    swappy
+
+    #capture tools (quick capture plugin: recording, ocr, qr, pdf export).
+    img2pdf
+    tesseract
+    wf-recorder
+    zbar
+
+    #calculator plugin engine (units, currency, hex).
+    libqalculate
 
     #audio & music.
     easyeffects
@@ -306,10 +312,6 @@ in
       "starship.toml".source = lib.mkForce (
         config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/shell/starship/starship.toml"
       );
-
-      ##swappy.
-      "swappy/config".source =
-        config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/swappy/config";
 
       ##uwsm.
       "uwsm/env".text = ''

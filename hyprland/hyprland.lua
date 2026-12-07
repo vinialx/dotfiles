@@ -147,10 +147,20 @@ hl.bind(
   })
 )
 
---screenshot.
+--screenshot (quick capture plugin).
 hl.bind(
   "Print",
-  hl.dsp.exec_cmd([[grim -g "$(slurp)" - | swappy -f -]])
+  hl.dsp.exec_cmd("dms ipc call quickCapture screenshot region edit")
+)
+
+hl.bind(
+  "SHIFT + Print",
+  hl.dsp.exec_cmd("dms ipc call quickCapture screenshot full copyAndSave")
+)
+
+hl.bind(
+  "CTRL + Print",
+  hl.dsp.exec_cmd("dms ipc call quickCapture toggle")
 )
 
 --workspaces.
@@ -323,7 +333,7 @@ hl.bind(
 --window switcher.
 hl.bind(
   "ALT + Tab",
-  hl.dsp.exec_cmd("dms ipc call hypr toggleOverview")
+  hl.dsp.exec_cmd("dms ipc call launcher toggleQuery '!'")
 )
 
 --brightness & volume.

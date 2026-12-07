@@ -1,0 +1,23 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
+    },
+    "dankHyprlandWindows": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankHyprlandWindows",
+      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
+    },
+    "quickCapture": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "quickCapture",
+      "commit": "ee5951ae17acd191e32a8f99ff978834720810e9"
+    },
+    "smartTimer": {
+      "repo": "https://github.com/lung595/Sands",
+      "commit": "ee132beb67581a385c41357d16dad9cde61208a0"
+    }
+  }
+}

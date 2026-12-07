@@ -1,0 +1,15 @@
+{
+  "dankHyprlandWindows": {
+    "enabled": true
+  },
+  "calculator": {
+    "enabled": true
+  },
+  "smartTimer": {
+    "enabled": true,
+    "noTrigger": true
+  },
+  "quickCapture": {
+    "enabled": true
+  }
+}

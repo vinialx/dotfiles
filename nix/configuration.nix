@@ -298,6 +298,9 @@
     zsh.enable = true;
     virt-manager.enable = true;
 
+    # kms capture wrapper used by gpu-screen-recorder (quick capture plugin).
+    gpu-screen-recorder.enable = true;
+
     hyprland = {
       enable = true;
       withUWSM = true;
