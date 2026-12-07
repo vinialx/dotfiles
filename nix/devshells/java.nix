@@ -3,6 +3,7 @@
 pkgs.mkShell {
   packages = with pkgs; [
     jdk25
+    maven
 
     jdt-language-server
     lemminx

@@ -68,7 +68,7 @@ hl.bind(
   }
 )
 
---gestures.
+--gesture
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 --launcher.
@@ -165,14 +165,14 @@ hl.bind(
 
 --workspaces.
 hl.bind(
-  mod .. " + LEFT",
+  mod .. " + ALT + h",
   hl.dsp.focus({
     workspace = "-1",
   })
 )
 
 hl.bind(
-  mod .. " + RIGHT",
+  mod .. " + ALT + l",
   hl.dsp.focus({
     workspace = "+1",
   })
