@@ -96,7 +96,7 @@ in
     postgresql
 
     #browsers.
-    brave
+    ladybird
     chromium
 
     #games.
