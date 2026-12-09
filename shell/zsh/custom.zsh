@@ -2,6 +2,9 @@
 
 # source "$HOME/dotfiles/shell/zsh/greetings.zsh"
 
+alias monitor-home='mkdir -p ~/.local/state && echo home > ~/.local/state/hypr-profile && hyprctl reload'
+alias monitor-office='mkdir -p ~/.local/state && echo office > ~/.local/state/hypr-profile && hyprctl reload'
+
 alias nxcfg='nv /home/vinicius/dotfiles/nix/home.nix'
 alias nxupd='sudo nixos-rebuild switch'
 alias nxclr='sudo nix-collect-garbage'

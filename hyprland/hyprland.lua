@@ -1,22 +1,60 @@
---monitors.
+-- Monitor profiles.
+local path = os.getenv("HOME") .. "/.local/state/hypr-profile"
+local file = io.open(path, "r")
+local profile = file and file:read("*l") or "home"
+
+if file then
+  file:close()
+end
+
+local home = profile == "home"
+
+local external = home and "DP-1" or "HDMI-A-2"
+local primary = home and external or "eDP-1"
+local secondary = home and "eDP-1" or external
+
+-- Monitors.
 hl.monitor({
-  output = "DP-1",
-  mode = "1920x1080@144",
-  position = "1920x0",
+  output = external,
+  mode = home and "1920x1080@144" or "preferred",
+  position = home and "1920x0" or "0x0",
   scale = 1,
 })
 
 hl.monitor({
   output = "eDP-1",
   mode = "1920x1080@165",
-  position = "0x0",
+  position = home and "0x0" or "1920x0",
   scale = 1,
 })
 
---env variables.
+-- Workspace rules.
+for i = 1, 10 do
+  hl.workspace_rule({
+    workspace = tostring(i),
+    monitor = i == 1 and secondary or primary,
+    default = i <= 2,
+  })
+end
+
+-- Redistribute workspaces on reload.
+hl.on("config.reloaded", function()
+  for i = 1, 10 do
+    local monitor = i == 1 and secondary or primary
+
+    if hl.get_workspace(tostring(i)) and hl.get_monitor(monitor) then
+      hl.dispatch(hl.dsp.workspace.move({
+        workspace = tostring(i),
+        monitor = monitor,
+      }))
+    end
+  end
+end)
+
+-- Environment variables.
 hl.env("GTK_IM_MODULE", "simple")
 
---input.
+-- Input.
 hl.config({
   input = {
     kb_layout = "br,us",
@@ -24,34 +62,70 @@ hl.config({
   },
 })
 
---binds.
+-- Keybinds.
 local mod = "SUPER"
 
---apps.
+local directions = {
+  h = { direction = "left",  x = -20, y = 0 },
+  j = { direction = "down",  x = 0,   y = 20 },
+  k = { direction = "up",    x = 0,   y = -20 },
+  l = { direction = "right", x = 20,  y = 0 },
+}
+
+-- Applications.
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("ghostty"))
-hl.bind(mod .. " + Q", hl.dsp.window.close())
-hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprctl dispatch forcekillactive"))
-hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("ghostty -e superfile"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dfiles show"))
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("ghostty -e superfile"))
 
---floating.
-hl.bind(mod .. " + C", function()
-  hl.dispatch(
-    hl.dsp.window.float({
-      action = "toggle",
+-- Window management.
+hl.bind(mod .. " + Q", hl.dsp.window.close())
+hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.kill())
+hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
+
+-- Window navigation, movement and resizing.
+for key, data in pairs(directions) do
+  hl.bind(
+    mod .. " + " .. key,
+    hl.dsp.focus({
+      direction = data.direction,
     })
   )
 
-  hl.dispatch(
+  hl.bind(
+    mod .. " + SHIFT + " .. key,
+    hl.dsp.window.move({
+      direction = data.direction,
+    })
+  )
+
+  hl.bind(
+    mod .. " + CONTROL + " .. key,
     hl.dsp.window.resize({
-      x = 1152,
-      y = 648,
-    })
+      x = data.x,
+      y = data.y,
+      relative = true,
+    }),
+    {
+      repeating = true,
+    }
   )
+end
+
+-- Floating windows.
+hl.bind(mod .. " + C", function()
+  hl.dispatch(hl.dsp.window.float({
+    action = "toggle",
+  }))
+
+  hl.dispatch(hl.dsp.window.resize({
+    x = 1152,
+    y = 648,
+  }))
 
   hl.dispatch(hl.dsp.window.center())
 end)
 
+-- Mouse window management.
 hl.bind(
   mod .. " + mouse:272",
   hl.dsp.window.drag(),
@@ -68,86 +142,90 @@ hl.bind(
   }
 )
 
---gesture
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Relative workspace navigation.
+for key, offset in pairs({ h = "-1", l = "+1" }) do
+  hl.bind(
+    mod .. " + ALT + " .. key,
+    hl.dsp.focus({
+      workspace = offset,
+    })
+  )
 
---launcher.
+  hl.bind(
+    mod .. " + ALT + SHIFT + " .. key,
+    hl.dsp.window.move({
+      workspace = offset,
+      follow = true,
+    })
+  )
+end
+
+-- Absolute workspace navigation.
+for i = 1, 10 do
+  local key = tostring(i % 10)
+  local workspace = tostring(i)
+
+  hl.bind(
+    mod .. " + " .. key,
+    hl.dsp.focus({
+      workspace = workspace,
+    })
+  )
+
+  hl.bind(
+    mod .. " + SHIFT + " .. key,
+    hl.dsp.window.move({
+      workspace = workspace,
+      follow = true,
+    })
+  )
+end
+
+-- Special workspace.
+hl.bind(
+  mod .. " + M",
+  hl.dsp.window.move({
+    workspace = "special",
+    follow = false,
+  })
+)
+
+hl.bind(
+  mod .. " + SHIFT + M",
+  hl.dsp.workspace.toggle_special("")
+)
+
+-- Gestures.
+hl.gesture({
+  fingers = 3,
+  direction = "horizontal",
+  action = "workspace",
+})
+
+-- Launchers.
 hl.bind(
   mod .. " + RETURN",
   hl.dsp.exec_cmd("dms ipc call launcher toggle")
 )
 
---fullscreen.
 hl.bind(
-  mod .. " + F",
-  hl.dsp.window.fullscreen()
+  mod .. " + SHIFT + RETURN",
+  hl.dsp.exec_cmd("dms ipc call launcher toggleWith files")
 )
 
---keyboard layout.
+-- Window switcher.
+hl.bind(
+  "ALT + Tab",
+  hl.dsp.exec_cmd("dms ipc call launcher toggleQuery '!'")
+)
+
+-- Keyboard layout.
 hl.bind(
   mod .. " + SPACE",
   hl.dsp.exec_cmd("hyprctl switchxkblayout all next")
 )
 
---move windows.
-hl.bind(
-  mod .. " + SHIFT + h",
-  hl.dsp.window.move({
-    direction = "left",
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + l",
-  hl.dsp.window.move({
-    direction = "right",
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + k",
-  hl.dsp.window.move({
-    direction = "up",
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + j",
-  hl.dsp.window.move({
-    direction = "down",
-  })
-)
-
---window focus.
-hl.bind(
-  mod .. " + h",
-  hl.dsp.focus({
-    direction = "left",
-  })
-)
-
-hl.bind(
-  mod .. " + l",
-  hl.dsp.focus({
-    direction = "right",
-  })
-)
-
-hl.bind(
-  mod .. " + k",
-  hl.dsp.focus({
-    direction = "up",
-  })
-)
-
-hl.bind(
-  mod .. " + j",
-  hl.dsp.focus({
-    direction = "down",
-  })
-)
-
---screenshot (quick capture plugin).
+-- Screenshots.
 hl.bind(
   "Print",
   hl.dsp.exec_cmd("dms ipc call quickCapture screenshot region edit")
@@ -163,98 +241,43 @@ hl.bind(
   hl.dsp.exec_cmd("dms ipc call quickCapture toggle")
 )
 
---workspaces.
-hl.bind(
-  mod .. " + ALT + h",
-  hl.dsp.focus({
-    workspace = "-1",
-  })
-)
-
-hl.bind(
-  mod .. " + ALT + l",
-  hl.dsp.focus({
-    workspace = "+1",
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + LEFT",
-  hl.dsp.window.move({
-    workspace = "-1",
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + RIGHT",
-  hl.dsp.window.move({
-    workspace = "+1",
-  })
-)
-
---special workspace.
-hl.bind(
-  mod .. " + M",
-  hl.dsp.window.move({
-    workspace = "special",
-    follow = false,
-  })
-)
-
-hl.bind(
-  mod .. " + SHIFT + M",
-  hl.dsp.workspace.toggle_special("")
-)
-
---power menu.
+-- Dux controls.
 hl.bind(
   mod .. " + X",
   hl.dsp.exec_cmd("dms ipc call powermenu toggle")
 )
 
---clipboard.
 hl.bind(
   mod .. " + V",
   hl.dsp.exec_cmd("dms ipc call clipboard toggle")
 )
 
---notifications.
 hl.bind(
   mod .. " + N",
   hl.dsp.exec_cmd("dms ipc call notifications toggle")
 )
 
---control center.
 hl.bind(
   mod .. " + SHIFT + N",
   hl.dsp.exec_cmd("dms ipc call control-center toggle")
 )
 
---settings.
 hl.bind(
   mod .. " + SHIFT + D",
   hl.dsp.exec_cmd("dms ipc call settings toggle")
 )
 
---file search.
-hl.bind(
-  mod .. " + SHIFT + RETURN",
-  hl.dsp.exec_cmd("dms ipc call launcher toggleWith files")
-)
-
---task manager.
 hl.bind(
   "CTRL + SHIFT + ESCAPE",
   hl.dsp.exec_cmd("dms ipc call processlist toggle")
 )
 
---lock screen.
 hl.bind(
   mod .. " + SHIFT + X",
   hl.dsp.exec_cmd("dms ipc call lock lock")
 )
 
---nix helpers (previously the bar's nix button).
+-- Nix helpers.
 hl.bind(
   mod .. " + ALT + C",
   hl.dsp.exec_cmd("ghostty -e zsh -ic nxcfg")
@@ -270,7 +293,7 @@ hl.bind(
   hl.dsp.exec_cmd("ghostty -e zsh -ic nxupd")
 )
 
---wallpaper cycling.
+-- Wallpaper cycling.
 hl.bind(
   mod .. " + ALT + RIGHT",
   hl.dsp.exec_cmd("dms ipc call wallpaper next")
@@ -281,62 +304,7 @@ hl.bind(
   hl.dsp.exec_cmd("dms ipc call wallpaper prev")
 )
 
---window resizing.
-hl.bind(
-  mod .. " + CONTROL + l",
-  hl.dsp.window.resize({
-    x = 20,
-    y = 0,
-    relative = true,
-  }),
-  {
-    repeating = true,
-  }
-)
-
-hl.bind(
-  mod .. " + CONTROL + h",
-  hl.dsp.window.resize({
-    x = -20,
-    y = 0,
-    relative = true,
-  }),
-  {
-    repeating = true,
-  }
-)
-
-hl.bind(
-  mod .. " + CONTROL + k",
-  hl.dsp.window.resize({
-    x = 0,
-    y = -20,
-    relative = true,
-  }),
-  {
-    repeating = true,
-  }
-)
-
-hl.bind(
-  mod .. " + CONTROL + j",
-  hl.dsp.window.resize({
-    x = 0,
-    y = 20,
-    relative = true,
-  }),
-  {
-    repeating = true,
-  }
-)
-
---window switcher.
-hl.bind(
-  "ALT + Tab",
-  hl.dsp.exec_cmd("dms ipc call launcher toggleQuery '!'")
-)
-
---brightness & volume.
+-- Audio.
 hl.bind(
   "XF86AudioRaiseVolume",
   hl.dsp.exec_cmd("dms ipc call audio increment 5"),
@@ -364,9 +332,10 @@ hl.bind(
   }
 )
 
+-- Brightness.
 hl.bind(
   "XF86MonBrightnessUp",
-  hl.dsp.exec_cmd("dms ipc call brightness increment 5 \"\""),
+  hl.dsp.exec_cmd('dms ipc call brightness increment 5 ""'),
   {
     repeating = true,
     locked = true,
@@ -375,14 +344,14 @@ hl.bind(
 
 hl.bind(
   "XF86MonBrightnessDown",
-  hl.dsp.exec_cmd("dms ipc call brightness decrement 5 \"\""),
+  hl.dsp.exec_cmd('dms ipc call brightness decrement 5 ""'),
   {
     repeating = true,
     locked = true,
   }
 )
 
---animations.
+-- Animations.
 hl.config({
   animations = {
     enabled = true,
@@ -454,7 +423,7 @@ hl.animation({
 hl.animation({
   leaf = "fade",
   enabled = true,
-  speed = 2,
+  speed = 2.5,
   bezier = "smoothIn",
 })
 
@@ -462,7 +431,7 @@ hl.animation({
   leaf = "workspaces",
   enabled = true,
   speed = 2.5,
-  bezier = "easeOutExpo",
+  bezier = "easeInOutCubic",
   style = "slide",
 })
 
@@ -470,13 +439,11 @@ hl.animation({
   leaf = "specialWorkspace",
   enabled = true,
   speed = 2.5,
-  bezier = "easeOutExpo",
+  bezier = "easeInOutCubic",
   style = "slidevert",
 })
 
---general.
--- border colors, gaps and rounding come from the dux shell (hypr/dms/*.lua,
--- required below), so windows follow the wallpaper theme and the shell frame.
+-- General.
 hl.config({
   general = {
     gaps_in = 6,
@@ -487,7 +454,7 @@ hl.config({
   },
 })
 
---decoration.
+-- Decoration.
 hl.config({
   decoration = {
     rounding = 14,
@@ -511,12 +478,12 @@ hl.config({
   },
 })
 
---dux generated config (colors, gaps, layer and window rules).
+-- Dux generated configuration.
 pcall(require, "dms.colors")
 pcall(require, "dms.layout")
 pcall(require, "dms.windowrules")
 
---dwindle layout.
+-- Dwindle layout.
 hl.config({
   dwindle = {
     preserve_split = true,
@@ -524,7 +491,7 @@ hl.config({
   },
 })
 
---floating windows.
+-- Floating window rules.
 hl.window_rule({
   match = {
     float = true,
