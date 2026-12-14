@@ -199,6 +199,10 @@
     GSK_RENDERER = "gl";
   };
 
+  environment.pathsToLink = [
+    "/share/zsh"
+  ];
+
   security.rtkit.enable = true;
   services.pulseaudio.enable = false;
   services.pipewire = {
