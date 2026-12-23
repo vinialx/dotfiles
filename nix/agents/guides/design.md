@@ -12,6 +12,16 @@ These are expected standards, not claims about any existing code. A gap becomes 
 - Verifiable changes: every change carries tests and docs that match its impact.
 - No framework, layer or pattern without a maintenance benefit that can be shown.
 
+## Code
+
+- Follow the language's standard layout and naming (camelCase, snake_case, PascalCase, Go idioms).
+- Immutable by default (`const`, `readonly`, values not reassigned); pure functions where possible; no global mutable state or hidden side effects.
+- Handle errors explicitly where they happen. Never silence an exception or ignore a return code. Prefer typed errors or result types to matching strings.
+- One cohesive responsibility per module, explicit dependencies, loose coupling through explicit contracts.
+- Separate transport, domain, authorization, persistence and presentation. No business rules in UI components, transport handlers or database details.
+- Small functions, specific names, simple control flow. Extract a function or service when it makes a rule, a test or a dependency clearer; no abstraction without a real need.
+- No duplicated logic or schemas without one defined source.
+
 ## Multi-tenant data
 
 - Every read, update and delete is filtered by the tenant of the request, through one helper (for example `mine(table)`, `one(table, id)`). No default tenant: code that asks for the tenant where there is none throws.
