@@ -280,9 +280,13 @@ in
     config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/shell/tmux/.tmux.conf"
   );
 
-  ##claude-code
-  home.file."/.claude/CLAUDE_RULES.md".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/devshells/agents/CLAUDE.md";
+  ##agents (global guidelines: dotfiles/nix/agents/AGENTS.md).
+  home.file.".claude/CLAUDE.md".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/agents/claude/CLAUDE.md";
+  home.file.".codex/AGENTS.md".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/agents/AGENTS.md";
+  home.file.".kiro/steering/AGENTS.md".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/vinicius/dotfiles/nix/agents/AGENTS.md";
 
   xdg = {
     stateFile = {
